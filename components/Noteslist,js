@@ -1,0 +1,27 @@
+import NoteCard from './NoteCard';
+
+export default function NotesList({ notes, onNoteEdit, onNoteDelete }) {
+  if (notes.length === 0) {
+    return (
+      <div className="text-center py-8">
+        <p className="text-gray-500">No notes yet. Create your first note!</p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-4">Your Notes ({notes.length})</h2>
+      <div>
+        {notes.map((note) => (
+          <NoteCard
+            key={note.id}
+            note={note}
+            onEdit={onNoteEdit}
+            onDelete={onNoteDelete}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
